@@ -1,11 +1,22 @@
-version: 0.0
-os: linux
-files:
-     -source: /
-      destination: /home/ec2-user-app
+version: 0.2
 
-hooks:
-  AfterInstall:
-   -location: scripts/install.sh
-    timeout: 300
-    runas: ec2-user
+phases:
+  install:
+    commands:
+      - echo "Install phase - nothing to install"
+
+  pre_build:
+    commands:
+      - echo "Pre-build phase"
+
+  build:
+    commands:
+      - echo "Build phase completed"
+
+  post_build:
+    commands:
+      - echo "Post-build completed"
+
+artifacts:
+  files:
+    - '**/*'
